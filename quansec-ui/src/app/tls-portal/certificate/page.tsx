@@ -84,7 +84,7 @@ export default function TlsCertificatePage() {
               } />
               <Row label="Post-quantum signature" value={
                 cert.pqc_signature
-                  ? <span style={{ color: "var(--pqc-cyan)" }}>YES</span>
+                  ? <span style={{ color: "var(--pqc-cyan)" }}>YES — ML-DSA</span>
                   : <span style={{ color: "var(--threat-amber)" }}>NO — classical</span>
               } />
             </div>

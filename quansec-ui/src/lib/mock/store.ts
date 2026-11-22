@@ -369,7 +369,7 @@ const tlsSessions: TlsSession[] = Array.from({ length: 14 }).map((_, i) => {
     hybrid_negotiated: hybrid,
     mtls_enabled: false,
     client_certificate_verified: i % 6 === 0 ? true : null,
-    certificate_signature_algorithm: "ecdsa-with-SHA384",
+    certificate_signature_algorithm: "ML-DSA-65",
     started_at: nowIso(-1000 * 60 * (i * 3 + 1)),
     last_seen: nowIso(-1000 * 60 * (i * 3)),
     request_count: 1,
@@ -426,7 +426,7 @@ function computeTlsStatus(): TlsStatus {
     hybrid_only_enforced: enforced,
     certificate_verified: true,
     mtls_enabled: false,
-    authentication_quantum_safe: false,
+    authentication_quantum_safe: true,
     overall_status: overall,
     label: enforced
       ? "Hybrid key exchange is negotiated and classical-only clients are refused."
@@ -469,25 +469,25 @@ const tlsCertificate: TlsCertificate = {
   subject: "CN=quansec.local, O=QUANSEC",
   issuer: "CN=QUANSEC Development CA, O=QUANSEC",
   serial_number: "7A:3F:2C:19:BE:04",
-  signature_algorithm: "ecdsa-with-SHA384",
-  public_key_algorithm: "EC",
-  key_size: 384,
+  signature_algorithm: "ML-DSA-65",
+  public_key_algorithm: "ML-DSA-65",
+  key_size: null,
   san: ["quansec.local", "localhost"],
   not_before: nowIso(-1000 * 60 * 60 * 24 * 40),
   not_after: nowIso(1000 * 60 * 60 * 24 * 50),
   days_until_expiry: 50,
   chain_verified: true,
-  pqc_signature: false,
-  authentication_class: "classical",
-  note: "Certificate authentication uses a classical ECDSA signature. Key establishment (hybrid ML-KEM-768 + X25519) is independent of certificate authentication.",
+  pqc_signature: true,
+  authentication_class: "ML-DSA",
+  note: "Certificate authentication uses an ML-DSA-65 (FIPS 204) post-quantum signature. Key establishment (hybrid ML-KEM-768 + X25519) is independent of certificate authentication.",
 };
 
 const tlsSignatureAlgorithms: TlsSignatureAlgorithms = {
   openssl_binary: "/usr/bin/openssl",
   total_advertised: 12,
-  ml_dsa_advertised: [],
-  ml_dsa_available: false,
-  note: "This OpenSSL build does not advertise ML-DSA signature algorithms.",
+  ml_dsa_advertised: ["mldsa44", "mldsa65", "mldsa87"],
+  ml_dsa_available: true,
+  note: "This OpenSSL build advertises ML-DSA (FIPS 204) signature algorithms.",
 };
 
 function computeTlsPolicy(): TlsPolicy {

@@ -190,11 +190,12 @@ export function HybridExplanation({ status }: { status: TlsStatus | null | undef
               : "var(--threat-amber)",
           }}
         >
-          {status.authentication_quantum_safe ? "post-quantum" : "classical"}
+          {status.authentication_quantum_safe ? "ML-DSA" : "classical"}
         </span>
-        . Key establishment and signature algorithm are independent — a hybrid
-        exchange with an RSA or ECDSA certificate is still classically
-        authenticated.
+        .{" "}
+        {status.authentication_quantum_safe
+          ? "Key exchange (ML-KEM-768) and signature (ML-DSA-65) are independent and both post-quantum."
+          : "Key establishment and signature algorithm are independent — a hybrid exchange with an RSA or ECDSA certificate is still classically authenticated."}
       </p>
     </div>
   );
